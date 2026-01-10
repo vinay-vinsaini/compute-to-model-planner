@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Compute Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="container">
+  <h1>AI Compute Planner</h1>
+  <p class="subtitle">Plan your AI model size using real GPU specs from NVIDIA, Intel, and AMD</p>
+
+  <div class="card intro">
+    <h3>Purpose of This Tool</h3>
+    <p>
+      This tool helps you estimate the right AI model size and training data based on your
+      available GPU compute. It uses AI scaling principles such as the Chinchilla Scaling Law
+      to avoid over-building models or under-training them.
+    </p>
+
+    <h3>Who Should Use This Tool?</h3>
+    <ul>
+      <li>AI engineers planning model training</li>
+      <li>Startups budgeting for AI infrastructure</li>
+      <li>Enterprise teams evaluating AI projects</li>
+      <li>Students learning AI scaling principles</li>
+      <li>Product managers exploring feasibility</li>
+    </ul>
+
+    <h3>When Should You Use It?</h3>
+    <ul>
+      <li>Before starting a model training project</li>
+      <li>When deciding model size vs budget</li>
+      <li>When planning GPU usage</li>
+      <li>When estimating data needs</li>
+    </ul>
+
+    <h3>How to Use This Tool</h3>
+    <ol>
+      <li>Select a GPU vendor</li>
+      <li>Select a GPU model</li>
+      <li>Enter number of GPUs</li>
+      <li>Enter training duration (days)</li>
+      <li>Enter expected utilization (%)</li>
+      <li>Click "Calculate" to see results</li>
+    </ol>
+
+    <h3>What This Tool Does NOT Do</h3>
+    <ul>
+      <li>It does not guarantee model performance</li>
+      <li>It does not replace real benchmarking</li>
+      <li>It does not account for data quality</li>
+      <li>It does not optimize hyperparameters</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>1. Select GPU Vendor</h3>
+    <select id="vendor" onchange="updateGPUModels()">
+      <option value="">-- Choose Vendor --</option>
+      <option value="nvidia">NVIDIA</option>
+      <option value="intel">Intel</option>
+      <option value="amd">AMD</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>2. Select GPU Model</h3>
+    <select id="gpuModel" onchange="showGPUSummary()">
+      <option value="">-- Choose GPU Model --</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>3. Training Setup</h3>
+    <label>Number of GPUs</label>
+    <input type="number" id="gpus" value="4">
+
+    <label>Training Days</label>
+    <input type="number" id="days" value="30">
+
+    <label>Utilization (%)</label>
+    <input type="number" id="util" value="70">
+
+    <button onclick="calculate()">Calculate</button>
+  </div>
+
+  <div class="card summary" id="gpuSummary">
+    <h3>GPU Summary</h3>
+    <p>Select a GPU model to see details.</p>
+  </div>
+
+  <div class="card result" id="output"></div>
+
+  <footer>
+    <p>
+      This tool is for educational and informational purposes only.
+      The owner is not responsible for any losses or decisions made using this calculator.
+    </p>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

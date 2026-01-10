@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,14 +93,31 @@
 
   <div class="card result" id="output"></div>
 
-  <footer>
+  <footer style="text-align:center; font-size:12px; margin-top:40px;">
     <p>
       This tool is for educational and informational purposes only.
       The owner is not responsible for any losses or decisions made using this calculator.
     </p>
+
+    <p id="hitCounter"></p>
+
+    <p>© 2026 Vinay Saini. All rights reserved.</p>
   </footer>
 </div>
 
 <script src="script.js"></script>
+
+<script>
+  let count = localStorage.getItem("siteHits");
+  if (!count) {
+    count = 100;
+  } else {
+    count = parseInt(count) + 1;
+  }
+  localStorage.setItem("siteHits", count);
+  document.getElementById("hitCounter").innerText =
+    "Total Site Visits: " + count;
+</script>
+
 </body>
 </html>
